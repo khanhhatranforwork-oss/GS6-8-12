@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Từ vựng GS6 8/12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12301f;
+    --ink-soft:#3f5548;
+    --paper:#eef3ec;
+    --card:#ffffff;
+    --amber:#c8871a;
+    --amber-deep:#a86e10;
+    --good:#1f7a4d;
+    --good-bg:#e3f3e8;
+    --bad:#b23b2e;
+    --bad-bg:#fbe7e3;
+    --line: rgba(18,48,31,0.16);
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:32px 16px 64px;
+    line-height:1.5;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px);
+    background-size: 100% 120px;
+    opacity:0.35;
+    z-index:0;
+  }
+  .wrap{ position:relative; z-index:1; width:100%; max-width:620px; }
+  header.top{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom:22px; gap:12px;
+  }
+  header.top h1{
+    font-family:var(--serif); font-size:21px; font-weight:600; margin:0; letter-spacing:-0.01em;
+  }
+  header.top .tag{ font-size:13px; color:var(--ink-soft); white-space:nowrap; }
+  .progress-track{
+    height:6px; background:rgba(18,48,31,0.12); border-radius:3px; overflow:hidden; margin-bottom:36px;
+  }
+  .progress-fill{ height:100%; background:var(--amber); width:0%; transition:width .35s ease; }
+
+  .card{ background:var(--card); border:2px solid var(--ink); border-radius:6px; padding:32px 28px; }
+  .qmeta{ display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--ink-soft); margin-bottom:18px; }
+  .prompt-label{ font-size:13px; color:var(--ink-soft); margin-bottom:6px; }
+  .term{ font-family:var(--serif); font-size:26px; font-weight:700; line-height:1.25; margin:0 0 6px; }
+  .ipa{ font-size:15px; color:var(--amber-deep); margin:0 0 26px; font-weight:500; min-height:8px; }
+
+  .choices{ display:flex; flex-direction:column; gap:10px; }
+  .choice-btn{
+    text-align:left; background:var(--card); border:1.5px solid var(--ink); border-radius:5px;
+    padding:13px 16px; font-family:var(--sans); font-size:15px; color:var(--ink); cursor:pointer;
+    transition:background .15s ease;
+  }
+  .choice-btn:hover:not(:disabled){ background:#f1ede1; }
+  .choice-btn:disabled{ cursor:default; }
+  .choice-btn.correct{ background:var(--good-bg); border-color:var(--good); color:var(--good); font-weight:600; }
+  .choice-btn.wrong{ background:var(--bad-bg); border-color:var(--bad); color:var(--bad); font-weight:600; }
+
+  .feedback{ margin-top:20px; padding-top:18px; border-top:1px dashed var(--line); display:none; }
+  .feedback.show{ display:block; }
+  .fb-verdict{ font-weight:700; font-size:15px; margin-bottom:8px; }
+  .fb-verdict.good{ color:var(--good); }
+  .fb-verdict.bad{ color:var(--bad); }
+  .fb-meaning{ font-size:15px; }
+  .fb-example{ font-size:14px; color:var(--ink-soft); font-style:italic; margin-top:6px; }
+  .next-btn{
+    margin-top:20px; width:100%; font-family:var(--sans); font-weight:700; font-size:15px;
+    padding:13px; background:var(--amber); color:#2a1c02; border:none; border-radius:5px; cursor:pointer;
+  }
+  .next-btn:hover{ background:var(--amber-deep); color:#fff; }
+
+  .results h2{ font-family:var(--serif); font-size:28px; margin:0 0 6px; }
+  .score-big{ font-family:var(--serif); font-size:56px; font-weight:700; color:var(--amber-deep); margin:14px 0 4px; }
+  .score-sub{ color:var(--ink-soft); font-size:14px; margin-bottom:26px; }
+  .review-list{ list-style:none; padding:0; margin:0 0 24px; display:flex; flex-direction:column; gap:10px; }
+  .review-list li{ border-left:3px solid var(--bad); padding:8px 14px; background:var(--bad-bg); border-radius:0 4px 4px 0; font-size:14px; }
+  .review-list li b{ font-family:var(--serif); font-size:15px; }
+  .no-wrong{ font-size:14px; color:var(--good); margin-bottom:24px; }
+  .restart-btn{
+    width:100%; font-family:var(--sans); font-weight:700; font-size:15px; padding:14px;
+    background:var(--ink); color:var(--paper); border:none; border-radius:5px; cursor:pointer;
+  }
+
+  @media (max-width:480px){
+    .card{ padding:24px 18px; }
+    .term{ font-size:22px; }
+    .score-big{ font-size:44px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Từ vựng GS6 8/12</h1>
+    <span class="tag" id="counterTag">1 / 31</span>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="card" id="quizCard"></div>
+</div>
+
+<script>
+// g: w = từ/cụm từ, s = cấu trúc/ngữ pháp, i = thành ngữ
+const VOCAB = [
+{"g": "w", "term": "Attic", "ipa": "/ˈætɪk/", "meaning": "tầng gác mái", "example": "We store old boxes in the attic."},
+{"g": "w", "term": "High marks", "ipa": "/haɪ mɑːrks/", "meaning": "điểm cao", "example": "She got high marks in the final exam."},
+{"g": "w", "term": "Secrets", "ipa": "/ˈsiːkrəts/", "meaning": "bí mật", "example": "Good friends keep each other's secrets."},
+{"g": "w", "term": "Peaceful", "ipa": "/ˈpiːsfl/", "meaning": "bình yên", "example": "The village is quiet and peaceful."},
+{"g": "w", "term": "Reliable", "ipa": "/rɪˈlaɪəbl/", "meaning": "đáng tin cậy", "example": "He is a reliable friend who always helps."},
+{"g": "w", "term": "Nervous", "ipa": "/ˈnɜːrvəs/", "meaning": "lo lắng", "example": "I felt nervous before the speaking test."},
+{"g": "w", "term": "Serious", "ipa": "/ˈsɪriəs/", "meaning": "nghiêm túc", "example": "He is a serious student who studies hard."},
+{"g": "w", "term": "Confident", "ipa": "/ˈkɑːnfɪdənt/", "meaning": "tự tin", "example": "She felt confident about the interview."},
+{"g": "w", "term": "Hall", "ipa": "/hɔːl/", "meaning": "hội trường", "example": "The school meeting was held in the main hall."},
+{"g": "w", "term": "Pharmacy", "ipa": "/ˈfɑːrməsi/", "meaning": "nhà thuốc", "example": "I bought some medicine at the pharmacy."},
+{"g": "w", "term": "Curious", "ipa": "/ˈkjʊriəs/", "meaning": "tò mò", "example": "Children are curious about everything."},
+{"g": "w", "term": "Medicine", "ipa": "/ˈmedɪsn/", "meaning": "thuốc", "example": "Take this medicine twice a day."},
+{"g": "w", "term": "Pass", "ipa": "/pæs/", "meaning": "vượt qua", "example": "I hope I can pass the exam."},
+{"g": "w", "term": "Headache", "ipa": "/ˈhedeɪk/", "meaning": "đau đầu", "example": "I have a terrible headache today."},
+{"g": "w", "term": "Terrible", "ipa": "/ˈterəbl/", "meaning": "tồi tệ", "example": "The weather was terrible last weekend."},
+{"g": "w", "term": "Crowded", "ipa": "/ˈkraʊdɪd/", "meaning": "đông đúc", "example": "The bus was crowded this morning."},
+{"g": "w", "term": "Painkiller", "ipa": "/ˈpeɪnkɪlər/", "meaning": "thuốc giảm đau", "example": "He took a painkiller for his toothache."},
+{"g": "w", "term": "Covered with", "ipa": "/ˈkʌvərd wɪð/", "meaning": "được phủ bằng", "example": "The mountain is covered with snow."},
+{"g": "w", "term": "Arrive on time", "ipa": "/əˈraɪv ɑːn taɪm/", "meaning": "đến đúng giờ", "example": "Please arrive on time for the meeting."},
+{"g": "w", "term": "Dangerous", "ipa": "/ˈdeɪndʒərəs/", "meaning": "nguy hiểm", "example": "It is dangerous to swim in the river."},
+{"g": "w", "term": "Certainly = Of course", "ipa": "/ˈsɜːrtnli/", "meaning": "chắc chắn rồi", "example": "\"Can you help me?\" \"Certainly!\""},
+{"g": "w", "term": "Put sth in", "ipa": "/pʊt ˈsʌmθɪŋ ɪn/", "meaning": "cho cái gì vào…", "example": "Put the books in your bag."},
+{"g": "w", "term": "Chemist's shop", "ipa": "/ˈkemɪsts ʃɑːp/", "meaning": "cửa hàng dược phẩm", "example": "You can buy cough medicine at the chemist's shop."},
+{"g": "w", "term": "Convenient", "ipa": "/kənˈviːniənt/", "meaning": "tiện lợi", "example": "The supermarket is convenient because it's near my house."},
+{"g": "w", "term": "Be careful of", "ipa": "/biː ˈkerfl əv/", "meaning": "hãy cẩn thận với", "example": "Be careful of the hot water."},
+{"g": "w", "term": "Chat on the phone with sb", "ipa": "/tʃæt ɑːn ðə foʊn wɪð/", "meaning": "gọi điện thoại với ai", "example": "She chats on the phone with her friend every night."},
+{"g": "w", "term": "Turn on", "ipa": "/tɜːrn ɑːn/", "meaning": "bật (≠ turn off: tắt)", "example": "Turn on the light, please."},
+{"g": "s", "term": "To be + always / sometimes / never / …", "ipa": "", "meaning": "trạng từ tần suất đứng sau động từ to be", "example": "She is always on time. He is never late."},
+{"g": "s", "term": "must / should + V (nguyên mẫu)", "ipa": "", "meaning": "động từ đứng sau must/should giữ nguyên mẫu, không chia", "example": "You should drink more water. We must obey the rules."},
+{"g": "s", "term": "Do + môn thể thao", "ipa": "", "meaning": "dùng với môn không chơi theo đội, không dùng bóng", "example": "I do yoga every morning. She does judo."},
+{"g": "s", "term": "Play + môn thể thao", "ipa": "", "meaning": "dùng với môn chơi theo đội, có bóng hoặc dụng cụ", "example": "They play football after school."}
+];
+
+const LABELS = {
+  w: "Từ / cụm từ này có nghĩa là gì?",
+  s: "Cấu trúc này có nghĩa / cách dùng gì?"
+};
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function esc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+let order = [];
+let current = 0;
+let score = 0;
+let wrongItems = [];
+let answered = false;
+
+function startQuiz(){
+  order = shuffle(VOCAB);
+  current = 0;
+  score = 0;
+  wrongItems = [];
+  renderQuestion();
+}
+
+// Ưu tiên đáp án nhiễu cùng nhóm (từ / cấu trúc / thành ngữ) để câu hỏi hợp lý hơn
+function buildChoices(correctItem){
+  const others = VOCAB.filter(v=>v.meaning!==correctItem.meaning);
+  const same = shuffle(others.filter(v=>v.g===correctItem.g));
+  const diff = shuffle(others.filter(v=>v.g!==correctItem.g));
+  const distractors = same.concat(diff).slice(0,3).map(v=>v.meaning);
+  return shuffle([correctItem.meaning, ...distractors]);
+}
+
+function renderQuestion(){
+  answered = false;
+  const total = order.length;
+  document.getElementById('counterTag').textContent = (current+1)+" / "+total;
+  document.getElementById('progressFill').style.width = ((current)/total*100)+"%";
+
+  const item = order[current];
+  const card = document.getElementById('quizCard');
+
+  let bodyHtml = `
+    <div class="qmeta"><span>Câu ${current+1} / ${total}</span></div>
+    <div class="prompt-label">${LABELS[item.g]}</div>
+    <div class="term">${esc(item.term)}</div>
+    <div class="ipa">${esc(item.ipa)}</div>
+    <div class="choices" id="choicesBox">
+  `;
+  buildChoices(item).forEach(c=>{
+    bodyHtml += `<button class="choice-btn" data-answer="${encodeURIComponent(c)}" onclick="handleChoice(this)">${esc(c)}</button>`;
+  });
+  bodyHtml += `</div><div class="feedback" id="feedbackBox"></div>`;
+
+  card.innerHTML = bodyHtml;
+}
+
+function showFeedback(isCorrect, item){
+  const fb = document.getElementById('feedbackBox');
+  fb.classList.add('show');
+  fb.innerHTML = `
+    <div class="fb-verdict ${isCorrect?'good':'bad'}">${isCorrect ? 'Chính xác!' : 'Chưa đúng.'}</div>
+    <div class="fb-meaning">Nghĩa đúng: <strong>${esc(item.meaning)}</strong></div>
+    <div class="fb-example">Ví dụ: ${esc(item.example)}</div>
+  `;
+  const btn = document.createElement('button');
+  btn.className = 'next-btn';
+  btn.textContent = (current === order.length-1) ? 'Xem kết quả' : 'Câu tiếp theo';
+  btn.onclick = goNext;
+  fb.appendChild(btn);
+}
+
+function handleChoice(btn){
+  if(answered) return;
+  answered = true;
+  const item = order[current];
+  const chosen = decodeURIComponent(btn.getAttribute('data-answer'));
+  const isCorrect = chosen === item.meaning;
+
+  document.querySelectorAll('.choice-btn').forEach(b=>{
+    b.disabled = true;
+    const val = decodeURIComponent(b.getAttribute('data-answer'));
+    if(val === item.meaning) b.classList.add('correct');
+    else if(b===btn) b.classList.add('wrong');
+  });
+
+  if(isCorrect) score++;
+  else wrongItems.push(item);
+
+  showFeedback(isCorrect, item);
+}
+
+function goNext(){
+  if(current === order.length-1){
+    renderResults();
+  } else {
+    current++;
+    renderQuestion();
+  }
+}
+
+function renderResults(){
+  document.getElementById('progressFill').style.width = "100%";
+  document.getElementById('counterTag').textContent = order.length+" / "+order.length;
+  const total = order.length;
+  const pct = Math.round(score/total*100);
+
+  let html = `
+    <div class="results">
+      <h2>Hoàn thành!</h2>
+      <div class="score-big">${score}/${total}</div>
+      <div class="score-sub">Bạn đã trả lời đúng ${pct}% số câu hỏi.</div>
+  `;
+
+  if(wrongItems.length === 0){
+    html += `<div class="no-wrong">Xuất sắc! Không có câu nào sai.</div>`;
+  } else {
+    html += `<ul class="review-list">`;
+    wrongItems.forEach(item=>{
+      html += `<li><b>${esc(item.term)}</b> — ${esc(item.meaning)}</li>`;
+    });
+    html += `</ul>`;
+  }
+
+  html += `<button class="restart-btn" onclick="startQuiz()">Làm lại từ đầu</button></div>`;
+
+  document.getElementById('quizCard').innerHTML = html;
+}
+
+startQuiz();
+</script>
+</body>
+</html>
